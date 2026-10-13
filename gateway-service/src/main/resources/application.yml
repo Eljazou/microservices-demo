@@ -1,0 +1,21 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: gateway-service
+  profiles:
+    # Choisir le mode de routage :
+    #   static  -> routes écrites à la main (application-static.yml)
+    #   dynamic -> routes créées automatiquement depuis Eureka (application-dynamic.yml)
+    active: dynamic
+  cloud:
+    gateway:
+      # CORS : autorise le client Angular (http://localhost:4200) à appeler la gateway
+      # Sans cela, le navigateur bloque les requêtes venant d'un autre port
+      globalcors:
+        cors-configurations:
+          '[/**]':                          # toutes les URLs
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods: "*"             # GET, POST, PUT, DELETE...
+            allowedHeaders: "*"

@@ -1,0 +1,23 @@
+# ROUTAGE STATIQUE : chaque route est déclarée à la main
+# Exemple : http://localhost:8888/customers  ->  customer-service
+spring:
+  cloud:
+    gateway:
+      routes:
+        # Route vers le customer-service
+        - id: r1                           # identifiant unique de la route
+          uri: lb://CUSTOMER-SERVICE       # lb:// = adresse récupérée dans Eureka (+ load balancing)
+          predicates:
+            - Path=/customers/**           # condition : URL commençant par /customers
+
+        # Route vers l'inventory-service
+        - id: r2
+          uri: lb://INVENTORY-SERVICE
+          predicates:
+            - Path=/products/**
+
+        # Route vers le billing-service
+        - id: r3
+          uri: lb://BILLING-SERVICE
+          predicates:
+            - Path=/bills/**

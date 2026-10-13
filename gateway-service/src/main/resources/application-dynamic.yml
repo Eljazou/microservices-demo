@@ -1,0 +1,10 @@
+# ROUTAGE DYNAMIQUE : la gateway lit la liste des services dans Eureka
+# et crée une route par service automatiquement (aucune route à écrire).
+# Exemple : http://localhost:8888/customer-service/customers
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true             # active la découverte automatique des routes
+          lower-case-service-id: true   # URL en minuscules : /customer-service/... au lieu de /CUSTOMER-SERVICE/...
